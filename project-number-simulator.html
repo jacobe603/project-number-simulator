@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Numbering System Simulator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.4;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 1.6em;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+
+        .content {
+            padding: 15px;
+        }
+
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            margin-bottom: 0;
+        }
+
+        .info-box p {
+            margin: 5px 0;
+        }
+
+        .format-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .format-card {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 6px;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .format-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .format-card.selected {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .format-card h4 {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1em;
+        }
+
+        .format-card .example {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            color: #667eea;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .format-card .description {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .test-section {
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .test-section h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.2em;
+        }
+
+        .test-section h3::before {
+            content: '▶';
+            color: #667eea;
+        }
+
+        .display-number {
+            font-family: 'Courier New', monospace;
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            margin: 12px 0;
+            letter-spacing: 3px;
+        }
+
+        .input-group {
+            margin: 12px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            font-size: 1.3em;
+            font-family: 'Courier New', monospace;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            transition: border-color 0.3s;
+            letter-spacing: 2px;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .input-group input.correct {
+            border-color: #28a745;
+            background: #f0fff4;
+        }
+
+        .input-group input.incorrect {
+            border-color: #dc3545;
+            background: #fff5f5;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            font-size: 0.95em;
+            font-weight: 600;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 3px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .stat-card .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-card .label {
+            color: #666;
+            margin-top: 3px;
+            font-size: 0.85em;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+        }
+
+        .results-table th,
+        .results-table td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.9em;
+        }
+
+        .results-table th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        .results-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 24px;
+            background: #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .scanning-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .scanning-item {
+            padding: 10px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .scanning-item:hover {
+            background: #e9ecef;
+        }
+
+        .scanning-item.target {
+            border-color: #28a745;
+            background: #f0fff4;
+        }
+
+        .scanning-item.wrong {
+            border-color: #dc3545;
+            background: #fff5f5;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .timer {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .feedback {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .feedback.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 12px;
+        }
+
+        .tab {
+            padding: 10px 18px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .comparison-summary {
+            background: #fff9e6;
+            border: 2px solid #ffc107;
+            border-radius: 6px;
+            padding: 12px;
+            margin: 12px 0;
+        }
+
+        .comparison-summary h4 {
+            color: #856404;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        .comparison-summary p {
+            margin: 5px 0;
+            font-size: 0.95em;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Project Numbering System Simulator</h1>
+            <p>Test different numbering formats to find the optimal system for your office</p>
+        </header>
+
+        <div class="content">
+            <div class="info-box">
+                <h3>About This Tool</h3>
+                <p>This simulator helps you evaluate different project numbering formats based on:</p>
+                <ul>
+                    <li><strong>Entry Speed:</strong> How quickly can numbers be typed?</li>
+                    <li><strong>Accuracy:</strong> How many errors occur during entry?</li>
+                    <li><strong>Memory:</strong> How easy are numbers to remember briefly?</li>
+                    <li><strong>Visual Scanning:</strong> How quickly can you find a specific number?</li>
+                </ul>
+                <p><strong>Your Requirements:</strong> 5,000-10,000 projects/year for next 10 years = 50,000-100,000 numbers. Testing with realistic number ranges from your actual starting points.</p>
+            </div>
+
+            <div class="test-section">
+                <h3>Select Format to Test</h3>
+                <div class="format-selector">
+                    <div class="format-card" data-format="numeric6">
+                        <h4>6-Digit Numeric</h4>
+                        <div class="example">105870 - 205870</div>
+                        <div class="description"><strong>Capacity:</strong> 900,000 projects (90-180 years at your rate)</div>
+                    </div>
+                    <div class="format-card" data-format="singleLetter">
+                        <h4>Single Letter + 5 Digits</h4>
+                        <div class="example">A12345 - B12345</div>
+                        <div class="description"><strong>Capacity:</strong> 2,600,000 projects (260-520 years at your rate)</div>
+                    </div>
+                    <div class="format-card" data-format="singleLetter4">
+                        <h4>Single Letter + 4 Digits</h4>
+                        <div class="example">A1234 - K1234</div>
+                        <div class="description"><strong>Capacity:</strong> 260,000 projects (26-52 years at your rate)</div>
+                    </div>
+                    <div class="format-card" data-format="doubleLetter4">
+                        <h4>Double Letter + 4 Digits</h4>
+                        <div class="example">AA1234 - AK1234</div>
+                        <div class="description"><strong>Capacity:</strong> 6,760,000 projects (676-1,352 years at your rate)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="test-section" style="padding: 10px 15px;">
+                <h3 style="font-size: 1.1em; margin-bottom: 8px;">Test Configuration</h3>
+                <div class="input-group" style="max-width: 250px; margin: 8px auto;">
+                    <label for="globalCycles" style="font-size: 0.9em;">Number of cycles (applies to all tests):</label>
+                    <input type="number" id="globalCycles" value="5" min="1" max="50" style="text-align: center; font-size: 1.1em; padding: 6px;">
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" data-tab="speedAccuracy">Speed & Accuracy Test</button>
+                <button class="tab" data-tab="memory">Memory Test</button>
+                <button class="tab" data-tab="scanning">Visual Scanning</button>
+                <button class="tab" data-tab="results">Results</button>
+            </div>
+
+            <!-- Speed & Accuracy Combined Test Tab -->
+            <div class="tab-content active" id="speedAccuracy">
+                <div class="test-section">
+                    <h3>Speed & Accuracy Test <span id="speedAccuracyFormatName" style="color: #667eea; font-size: 0.8em;"></span></h3>
+                    <p style="margin: 5px 0; font-size: 0.95em;">Type the displayed numbers as quickly and accurately as possible. We track both speed and errors.</p>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="speedAccuracyProgress">0/15</div>
+                    </div>
+
+                    <div class="stats" id="speedAccuracyStats" style="display: none; margin: 10px 0;">
+                        <div class="stat-card">
+                            <div class="value" id="avgTime">0.0s</div>
+                            <div class="label">Avg Time</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value" id="correctCount">0</div>
+                            <div class="label">Correct</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value" id="errorCount">0</div>
+                            <div class="label">Errors</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value" id="errorRate">0%</div>
+                            <div class="label">Error Rate</div>
+                        </div>
+                    </div>
+
+                    <div id="speedAccuracyDisplay">
+                        <div class="display-number" id="speedAccuracyNumber">Click Start to Begin</div>
+                        <div class="input-group">
+                            <label for="speedAccuracyInput">Type the number above:</label>
+                            <input type="text" id="speedAccuracyInput" placeholder="Type here..." disabled>
+                        </div>
+                        <div class="timer" id="speedAccuracyTimer">0.0s</div>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <button class="btn btn-primary" id="startSpeedAccuracy">Start Test</button>
+                        <button class="btn btn-secondary hidden" id="skipSpeedAccuracy">Skip Number</button>
+                        <button class="btn hidden" id="stopSpeedAccuracy" style="background: #dc3545; color: white;">Stop Test</button>
+                    </div>
+
+                    <div id="speedAccuracyFeedback"></div>
+                </div>
+            </div>
+
+            <!-- Memory Test Tab -->
+            <div class="tab-content" id="memory">
+                <div class="test-section">
+                    <h3>Memory Test <span id="memoryFormatName" style="color: #667eea; font-size: 0.8em;"></span></h3>
+                    <p style="margin: 5px 0; font-size: 0.95em;">A number will flash for 3 seconds, then disappear. Type it from memory.</p>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="memoryProgress">0/15</div>
+                    </div>
+
+                    <div id="memoryDisplay">
+                        <div class="display-number" id="memoryNumber">Click Start to Begin</div>
+                        <div class="input-group hidden" id="memoryInputGroup">
+                            <label for="memoryInput">Type the number you saw:</label>
+                            <input type="text" id="memoryInput" placeholder="Type from memory...">
+                        </div>
+                        <div class="timer" id="memoryTimer"></div>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <button class="btn btn-primary" id="startMemory">Start Memory Test</button>
+                        <button class="btn btn-success hidden" id="submitMemory">Submit Answer</button>
+                        <button class="btn hidden" id="stopMemory" style="background: #dc3545; color: white;">Stop Test</button>
+                    </div>
+
+                    <div id="memoryFeedback"></div>
+                </div>
+            </div>
+
+            <!-- Visual Scanning Tab -->
+            <div class="tab-content" id="scanning">
+                <div class="test-section">
+                    <h3>Visual Scanning Test <span id="scanFormatName" style="color: #667eea; font-size: 0.8em;"></span></h3>
+                    <p style="margin: 5px 0; font-size: 0.95em;">Find and click the target number in the grid as quickly as possible.</p>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="scanProgress">0/15</div>
+                    </div>
+
+                    <div id="scanDisplay">
+                        <div class="feedback" style="background: #e3f2fd; color: #0d47a1; border: 1px solid #90caf9; padding: 8px;">
+                            <strong>Find this number:</strong>
+                            <div class="display-number" id="scanTarget" style="font-size: 1.8em; padding: 12px; margin: 8px 0;">Click Start</div>
+                        </div>
+                        <div class="timer" id="scanTimer">0.0s</div>
+                        <div class="scanning-grid" id="scanGrid"></div>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <button class="btn btn-primary" id="startScan">Start Scanning Test</button>
+                        <button class="btn hidden" id="stopScan" style="background: #dc3545; color: white;">Stop Test</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Tab -->
+            <div class="tab-content" id="results">
+                <div class="test-section">
+                    <h3>Test Results Comparison</h3>
+                    <p style="margin: 5px 0; font-size: 0.95em;">Compare performance across different numbering formats.</p>
+
+                    <table class="results-table" id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>Format</th>
+                                <th>Avg Speed (s)</th>
+                                <th>Error Rate (%)</th>
+                                <th>Memory Score</th>
+                                <th>Scan Speed (s)</th>
+                                <th>Overall Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody">
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: #999;">No test results yet. Complete tests to see data.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="comparison-summary hidden" id="recommendationBox">
+                        <h4>Recommendation</h4>
+                        <p id="recommendationText"></p>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 12px;">
+                        <button class="btn btn-success" id="exportCSV">Export Results to CSV</button>
+                        <button class="btn btn-secondary" id="clearResults">Clear All Results</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let currentFormat = null;
+        let testResults = {};
+        let currentTest = {
+            numbers: [],
+            currentIndex: 0,
+            startTime: 0,
+            timerStarted: false,
+            errors: [],
+            correct: 0
+        };
+
+        // Format configurations with realistic 10-year ranges
+        const formats = {
+            numeric6: {
+                name: '6-Digit Numeric',
+                generate: () => {
+                    // Range: 105,870 to 205,870 (100,000 numbers = 10 years @ 10k/year)
+                    const num = Math.floor(Math.random() * 100000) + 105870;
+                    return String(num);
+                },
+                pattern: /^\d{6}$/
+            },
+            singleLetter: {
+                name: 'Single Letter + 5 Digits',
+                generate: () => {
+                    // Start at A12345, range through B12345 (covers 100,000 projects)
+                    // Total offset from A12345: 0 to 100,000
+                    const offset = Math.floor(Math.random() * 100000);
+                    const startNum = 12345;
+                    const totalNum = startNum + offset;
+
+                    // Calculate letter and number parts
+                    const letterIndex = Math.floor(totalNum / 100000); // 0 for A, 1 for B
+                    const numPart = totalNum % 100000;
+
+                    const letter = String.fromCharCode(65 + letterIndex); // A=65, B=66
+                    const numStr = String(numPart).padStart(5, '0');
+
+                    return letter + numStr;
+                },
+                normalize: (input) => input.toUpperCase(),
+                pattern: /^[A-B]\d{5}$/
+            },
+            singleLetter4: {
+                name: 'Single Letter + 4 Digits',
+                generate: () => {
+                    // Start at A1234, range through K1234 (covers 100,000 projects)
+                    // Total offset from A1234: 0 to 100,000
+                    const offset = Math.floor(Math.random() * 100000);
+                    const startNum = 1234;
+                    const totalNum = startNum + offset;
+
+                    // Calculate letter and number parts
+                    const letterIndex = Math.floor(totalNum / 10000); // 0 for A, 1 for B, etc.
+                    const numPart = totalNum % 10000;
+
+                    const letter = String.fromCharCode(65 + letterIndex); // A=65, B=66, etc.
+                    const numStr = String(numPart).padStart(4, '0');
+
+                    return letter + numStr;
+                },
+                normalize: (input) => input.toUpperCase(),
+                pattern: /^[A-Z]\d{4}$/
+            },
+            doubleLetter4: {
+                name: 'Double Letter + 4 Digits',
+                generate: () => {
+                    // Start at AA1234, range through AK1234 (covers 100,000 projects)
+                    // Total offset from AA1234: 0 to 100,000
+                    const offset = Math.floor(Math.random() * 100000);
+                    const startNum = 1234;
+                    const totalNum = startNum + offset;
+
+                    // Calculate letter positions (each letter combo holds 10,000 numbers)
+                    const numInBlock = totalNum % 10000;
+                    const blockIndex = Math.floor(totalNum / 10000); // 0=AA, 1=AB, 2=AC, etc.
+
+                    const firstLetter = 'A';
+                    const secondLetter = String.fromCharCode(65 + blockIndex); // A=65, B=66, etc.
+                    const numStr = String(numInBlock).padStart(4, '0');
+
+                    return firstLetter + secondLetter + numStr;
+                },
+                normalize: (input) => input.toUpperCase(),
+                pattern: /^[A-Z]{2}\d{4}$/
+            }
+        };
+
+        // Initialize results from localStorage
+        function loadResults() {
+            const saved = localStorage.getItem('projectNumberResults');
+            if (saved) {
+                testResults = JSON.parse(saved);
+                updateResultsTable();
+            }
+        }
+
+        function saveResults() {
+            localStorage.setItem('projectNumberResults', JSON.stringify(testResults));
+            updateResultsTable();
+        }
+
+        // Format selection
+        document.querySelectorAll('.format-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.format-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                currentFormat = card.dataset.format;
+            });
+        });
+
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetTab = tab.dataset.tab;
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+
+        // Speed & Accuracy Combined Test
+        let speedAccuracyTestActive = false;
+        document.getElementById('startSpeedAccuracy').addEventListener('click', () => {
+            // Always check format when starting
+            if (!currentFormat) {
+                alert('Please select a format first!');
+                return;
+            }
+
+            // Get cycle count from GLOBAL input
+            const cycles = parseInt(document.getElementById('globalCycles').value) || 15;
+
+            // Reset and start fresh test
+            speedAccuracyTestActive = true;
+            currentTest = {
+                numbers: Array(cycles).fill(0).map(() => formats[currentFormat].generate()),
+                currentIndex: 0,
+                startTime: 0,
+                timerStarted: false,
+                errors: [],
+                correct: 0
+            };
+
+            document.getElementById('speedAccuracyInput').disabled = false;
+            document.getElementById('speedAccuracyInput').value = '';
+            document.getElementById('startSpeedAccuracy').classList.add('hidden');
+            document.getElementById('skipSpeedAccuracy').classList.remove('hidden');
+            document.getElementById('stopSpeedAccuracy').classList.remove('hidden');
+            document.getElementById('speedAccuracyFeedback').innerHTML = '';
+            document.getElementById('speedAccuracyFormatName').textContent = '(' + formats[currentFormat].name + ')';
+            document.getElementById('speedAccuracyStats').style.display = 'grid';
+            document.getElementById('correctCount').textContent = '0';
+            document.getElementById('errorCount').textContent = '0';
+            document.getElementById('errorRate').textContent = '0%';
+            document.getElementById('avgTime').textContent = '0.0s';
+
+            showNextSpeedAccuracyNumber();
+        });
+
+        // Speed & Accuracy Test Stop Button
+        document.getElementById('stopSpeedAccuracy').addEventListener('click', () => {
+            speedAccuracyTestActive = false;
+            document.getElementById('speedAccuracyInput').disabled = true;
+            document.getElementById('startSpeedAccuracy').classList.remove('hidden');
+            document.getElementById('skipSpeedAccuracy').classList.add('hidden');
+            document.getElementById('stopSpeedAccuracy').classList.add('hidden');
+            document.getElementById('speedAccuracyFeedback').innerHTML = '<div class="feedback error">Test stopped. Click Start to begin a new test.</div>';
+        });
+
+        function showNextSpeedAccuracyNumber() {
+            if (!speedAccuracyTestActive || currentTest.currentIndex >= currentTest.numbers.length) {
+                if (currentTest.currentIndex >= currentTest.numbers.length) {
+                    finishSpeedAccuracyTest();
+                }
+                return;
+            }
+
+            const number = currentTest.numbers[currentTest.currentIndex];
+            document.getElementById('speedAccuracyNumber').textContent = number;
+            document.getElementById('speedAccuracyInput').value = '';
+            document.getElementById('speedAccuracyInput').classList.remove('correct', 'incorrect');
+            document.getElementById('speedAccuracyInput').focus();
+
+            const progress = ((currentTest.currentIndex / currentTest.numbers.length) * 100).toFixed(0);
+            document.getElementById('speedAccuracyProgress').style.width = progress + '%';
+            document.getElementById('speedAccuracyProgress').textContent = `${currentTest.currentIndex}/${currentTest.numbers.length}`;
+
+            // Only reset timer for the first number - after that, keep it running
+            if (currentTest.currentIndex === 0) {
+                currentTest.startTime = 0;
+                currentTest.timerStarted = false;
+                document.getElementById('speedAccuracyTimer').textContent = '0.0s';
+            }
+        }
+
+        function updateSpeedAccuracyTimer() {
+            if (!speedAccuracyTestActive || currentTest.currentIndex >= currentTest.numbers.length) return;
+            if (!currentTest.timerStarted) return; // Don't update timer until user starts typing
+            const elapsed = ((Date.now() - currentTest.startTime) / 1000).toFixed(1);
+            document.getElementById('speedAccuracyTimer').textContent = elapsed + 's';
+            setTimeout(updateSpeedAccuracyTimer, 100);
+        }
+
+        // Start timer on first keystroke
+        document.getElementById('speedAccuracyInput').addEventListener('input', function startTimerOnInput() {
+            if (speedAccuracyTestActive && !currentTest.timerStarted && currentTest.startTime === 0) {
+                currentTest.startTime = Date.now();
+                currentTest.timerStarted = true;
+                updateSpeedAccuracyTimer();
+            }
+        });
+
+        document.getElementById('speedAccuracyInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                checkSpeedAccuracyEntry();
+            }
+        });
+
+        document.getElementById('skipSpeedAccuracy').addEventListener('click', () => {
+            // Just mark as error, time is continuous
+            currentTest.errors.push(true);
+            currentTest.currentIndex++;
+
+            // Update stats
+            updateSpeedAccuracyStats();
+            showNextSpeedAccuracyNumber();
+        });
+
+        function checkSpeedAccuracyEntry() {
+            const input = document.getElementById('speedAccuracyInput').value.trim();
+            const expected = currentTest.numbers[currentTest.currentIndex];
+
+            // If timer never started (user pressed Enter without typing), start it now
+            if (currentTest.startTime === 0) {
+                currentTest.startTime = Date.now();
+                currentTest.timerStarted = true;
+                updateSpeedAccuracyTimer();
+            }
+
+            const normalizedInput = formats[currentFormat].normalize ?
+                formats[currentFormat].normalize(input) : input;
+            const normalizedExpected = formats[currentFormat].normalize ?
+                formats[currentFormat].normalize(expected) : expected;
+
+            const correct = normalizedInput === normalizedExpected;
+
+            // Just track accuracy, not individual times
+            currentTest.errors.push(!correct);
+            if (correct) currentTest.correct++;
+
+            document.getElementById('speedAccuracyInput').classList.add(correct ? 'correct' : 'incorrect');
+
+            // Update real-time stats
+            updateSpeedAccuracyStats();
+
+            setTimeout(() => {
+                currentTest.currentIndex++;
+                showNextSpeedAccuracyNumber();
+            }, 400);
+        }
+
+        function updateSpeedAccuracyStats() {
+            // Calculate average from total elapsed time
+            if (currentTest.timerStarted && currentTest.startTime > 0) {
+                const totalElapsed = (Date.now() - currentTest.startTime) / 1000;
+                const entriesCompleted = currentTest.currentIndex + 1;
+                const avgTime = totalElapsed / entriesCompleted;
+                document.getElementById('avgTime').textContent = avgTime.toFixed(2) + 's';
+            }
+
+            const errorCount = currentTest.errors.filter(e => e).length;
+            const correctCount = currentTest.correct;
+            const total = currentTest.currentIndex + 1;
+            const errorRate = total > 0 ? (errorCount / total) * 100 : 0;
+
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('errorCount').textContent = errorCount;
+            document.getElementById('errorRate').textContent = errorRate.toFixed(1) + '%';
+        }
+
+        function finishSpeedAccuracyTest() {
+            speedAccuracyTestActive = false;
+            document.getElementById('speedAccuracyInput').disabled = true;
+            document.getElementById('startSpeedAccuracy').classList.remove('hidden');
+            document.getElementById('skipSpeedAccuracy').classList.add('hidden');
+            document.getElementById('stopSpeedAccuracy').classList.add('hidden');
+            document.getElementById('speedAccuracyProgress').style.width = '100%';
+            document.getElementById('speedAccuracyProgress').textContent = currentTest.numbers.length + '/' + currentTest.numbers.length + ' Complete';
+
+            // Calculate average from total elapsed time (includes key seek time)
+            const totalElapsed = (Date.now() - currentTest.startTime) / 1000;
+            const avgTime = totalElapsed / currentTest.numbers.length;
+            const errorCount = currentTest.errors.filter(e => e).length;
+            const errorRate = (errorCount / currentTest.numbers.length) * 100;
+
+            if (!testResults[currentFormat]) {
+                testResults[currentFormat] = {};
+            }
+            testResults[currentFormat].speed = avgTime.toFixed(2);
+            testResults[currentFormat].errorRate = errorRate.toFixed(1);
+            testResults[currentFormat].accuracy = (100 - errorRate).toFixed(1);
+
+            saveResults();
+
+            document.getElementById('speedAccuracyFeedback').innerHTML = `
+                <div class="feedback success">
+                    <strong>Speed & Accuracy Test Complete!</strong><br>
+                    Average time per entry: ${avgTime.toFixed(2)}s<br>
+                    Errors: ${errorCount}/${currentTest.numbers.length} (${errorRate.toFixed(1)}%)<br>
+                    Accuracy: ${(100 - errorRate).toFixed(1)}%
+                    <br>Switching to Results tab...
+                </div>
+            `;
+
+            // Navigate to Results tab
+            setTimeout(() => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                document.querySelector('.tab[data-tab="results"]').classList.add('active');
+                document.getElementById('results').classList.add('active');
+            }, 1500);
+        }
+
+        // Memory Test
+        let memoryTestActive = false;
+        let memoryCountdownInterval = null;
+        document.getElementById('startMemory').addEventListener('click', () => {
+            // Always check format when starting
+            if (!currentFormat) {
+                alert('Please select a format first!');
+                return;
+            }
+
+            // Get cycle count from GLOBAL input
+            const cycles = parseInt(document.getElementById('globalCycles').value) || 15;
+
+            // Reset and start fresh test
+            memoryTestActive = true;
+            currentTest = {
+                numbers: Array(cycles).fill(0).map(() => formats[currentFormat].generate()),
+                currentIndex: 0,
+                correct: 0
+            };
+
+            document.getElementById('startMemory').disabled = true;
+            document.getElementById('stopMemory').classList.remove('hidden');
+            document.getElementById('memoryInputGroup').classList.add('hidden');
+            document.getElementById('memoryFeedback').innerHTML = '';
+            document.getElementById('memoryFormatName').textContent = '(' + formats[currentFormat].name + ')';
+
+            showNextMemoryNumber();
+        });
+
+        // Memory Test Stop Button
+        document.getElementById('stopMemory').addEventListener('click', () => {
+            memoryTestActive = false;
+            if (memoryCountdownInterval) {
+                clearInterval(memoryCountdownInterval);
+                memoryCountdownInterval = null;
+            }
+            document.getElementById('startMemory').disabled = false;
+            document.getElementById('stopMemory').classList.add('hidden');
+            document.getElementById('submitMemory').classList.add('hidden');
+            document.getElementById('memoryInputGroup').classList.add('hidden');
+            document.getElementById('memoryFeedback').innerHTML = '<div class="feedback error">Test stopped. Click Start to begin a new test.</div>';
+        });
+
+        function showNextMemoryNumber() {
+            if (!memoryTestActive || currentTest.currentIndex >= currentTest.numbers.length) {
+                if (currentTest.currentIndex >= currentTest.numbers.length) {
+                    finishMemoryTest();
+                }
+                return;
+            }
+
+            const number = currentTest.numbers[currentTest.currentIndex];
+            document.getElementById('memoryNumber').textContent = number;
+            document.getElementById('memoryNumber').style.display = 'block';
+            document.getElementById('memoryInputGroup').classList.add('hidden');
+            document.getElementById('submitMemory').classList.add('hidden');
+
+            const progress = ((currentTest.currentIndex / currentTest.numbers.length) * 100).toFixed(0);
+            document.getElementById('memoryProgress').style.width = progress + '%';
+            document.getElementById('memoryProgress').textContent = `${currentTest.currentIndex}/${currentTest.numbers.length}`;
+
+            let countdown = 3;
+            document.getElementById('memoryTimer').textContent = `Memorize: ${countdown}s`;
+
+            memoryCountdownInterval = setInterval(() => {
+                if (!memoryTestActive) {
+                    clearInterval(memoryCountdownInterval);
+                    memoryCountdownInterval = null;
+                    return;
+                }
+                countdown--;
+                document.getElementById('memoryTimer').textContent = `Memorize: ${countdown}s`;
+                if (countdown <= 0) {
+                    clearInterval(memoryCountdownInterval);
+                    memoryCountdownInterval = null;
+                    document.getElementById('memoryNumber').textContent = '? ? ? ? ? ? ?';
+                    document.getElementById('memoryTimer').textContent = 'Type from memory';
+                    document.getElementById('memoryInputGroup').classList.remove('hidden');
+                    document.getElementById('submitMemory').classList.remove('hidden');
+                    document.getElementById('memoryInput').value = '';
+                    document.getElementById('memoryInput').focus();
+                }
+            }, 1000);
+        }
+
+        document.getElementById('submitMemory').addEventListener('click', checkMemoryEntry);
+        document.getElementById('memoryInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                checkMemoryEntry();
+            }
+        });
+
+        function checkMemoryEntry() {
+            const input = document.getElementById('memoryInput').value.trim();
+            const expected = currentTest.numbers[currentTest.currentIndex];
+
+            const normalizedInput = formats[currentFormat].normalize ?
+                formats[currentFormat].normalize(input) : input;
+            const normalizedExpected = formats[currentFormat].normalize ?
+                formats[currentFormat].normalize(expected) : expected;
+
+            const correct = normalizedInput === normalizedExpected;
+
+            if (correct) {
+                currentTest.correct++;
+            }
+
+            document.getElementById('memoryFeedback').innerHTML = `
+                <div class="feedback ${correct ? 'success' : 'error'}">
+                    ${correct ? 'Correct!' : 'Incorrect. The number was: ' + expected}
+                </div>
+            `;
+
+            setTimeout(() => {
+                document.getElementById('memoryFeedback').innerHTML = '';
+                currentTest.currentIndex++;
+                showNextMemoryNumber();
+            }, 1500);
+        }
+
+        function finishMemoryTest() {
+            memoryTestActive = false;
+            if (memoryCountdownInterval) {
+                clearInterval(memoryCountdownInterval);
+                memoryCountdownInterval = null;
+            }
+            document.getElementById('startMemory').disabled = false;
+            document.getElementById('stopMemory').classList.add('hidden');
+            document.getElementById('memoryNumber').style.display = 'none';
+            document.getElementById('memoryInputGroup').classList.add('hidden');
+            document.getElementById('submitMemory').classList.add('hidden');
+            document.getElementById('memoryProgress').style.width = '100%';
+            document.getElementById('memoryProgress').textContent = currentTest.numbers.length + '/' + currentTest.numbers.length + ' Complete';
+
+            const score = (currentTest.correct / currentTest.numbers.length) * 100;
+
+            if (!testResults[currentFormat]) {
+                testResults[currentFormat] = {};
+            }
+            testResults[currentFormat].memory = score.toFixed(1);
+
+            saveResults();
+
+            document.getElementById('memoryTimer').textContent = `Score: ${currentTest.correct}/${currentTest.numbers.length} (${score.toFixed(1)}%)`;
+
+            // Navigate to Results tab
+            setTimeout(() => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                document.querySelector('.tab[data-tab="results"]').classList.add('active');
+                document.getElementById('results').classList.add('active');
+            }, 1500);
+        }
+
+        // Visual Scanning Test
+        let scanTestActive = false;
+        document.getElementById('startScan').addEventListener('click', () => {
+            // Always check format when starting
+            if (!currentFormat) {
+                alert('Please select a format first!');
+                return;
+            }
+
+            // Get cycle count from GLOBAL input
+            const cycles = parseInt(document.getElementById('globalCycles').value) || 15;
+
+            // Reset and start fresh test
+            scanTestActive = true;
+            currentTest = {
+                numbers: Array(cycles).fill(0).map(() => formats[currentFormat].generate()),
+                currentIndex: 0,
+                startTime: 0,
+                times: []
+            };
+
+            document.getElementById('startScan').disabled = true;
+            document.getElementById('stopScan').classList.remove('hidden');
+            document.getElementById('scanFormatName').textContent = '(' + formats[currentFormat].name + ')';
+
+            showNextScanRound();
+        });
+
+        // Scanning Test Stop Button
+        document.getElementById('stopScan').addEventListener('click', () => {
+            scanTestActive = false;
+            document.getElementById('startScan').disabled = false;
+            document.getElementById('stopScan').classList.add('hidden');
+            document.getElementById('scanGrid').innerHTML = '<div style="text-align: center; color: #999;">Test stopped. Click Start to begin a new test.</div>';
+        });
+
+        function showNextScanRound() {
+            if (!scanTestActive || currentTest.currentIndex >= currentTest.numbers.length) {
+                if (currentTest.currentIndex >= currentTest.numbers.length) {
+                    finishScanTest();
+                }
+                return;
+            }
+
+            const target = currentTest.numbers[currentTest.currentIndex];
+            const distractors = Array(19).fill(0).map(() => formats[currentFormat].generate());
+            const allNumbers = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+            document.getElementById('scanTarget').textContent = target;
+
+            const grid = document.getElementById('scanGrid');
+            grid.innerHTML = '';
+
+            allNumbers.forEach(num => {
+                const item = document.createElement('div');
+                item.className = 'scanning-item';
+                item.textContent = num;
+                item.addEventListener('click', () => checkScanClick(num, target, item));
+                grid.appendChild(item);
+            });
+
+            const progress = ((currentTest.currentIndex / currentTest.numbers.length) * 100).toFixed(0);
+            document.getElementById('scanProgress').style.width = progress + '%';
+            document.getElementById('scanProgress').textContent = `${currentTest.currentIndex}/${currentTest.numbers.length}`;
+
+            currentTest.startTime = Date.now();
+            updateScanTimer();
+        }
+
+        function updateScanTimer() {
+            if (currentTest.currentIndex >= currentTest.numbers.length) return;
+            const elapsed = ((Date.now() - currentTest.startTime) / 1000).toFixed(1);
+            document.getElementById('scanTimer').textContent = elapsed + 's';
+            setTimeout(updateScanTimer, 100);
+        }
+
+        function checkScanClick(clicked, target, item) {
+            const elapsed = (Date.now() - currentTest.startTime) / 1000;
+
+            const normalizedClicked = formats[currentFormat].normalize ?
+                formats[currentFormat].normalize(clicked) : clicked;
+            const normalizedTarget = formats[currentFormat].normalize ?
+                formats[currentFormat].normalize(target) : target;
+
+            if (normalizedClicked === normalizedTarget) {
+                item.classList.add('target');
+                currentTest.times.push(elapsed);
+
+                setTimeout(() => {
+                    currentTest.currentIndex++;
+                    showNextScanRound();
+                }, 500);
+            } else {
+                item.classList.add('wrong');
+                setTimeout(() => {
+                    item.classList.remove('wrong');
+                }, 500);
+            }
+        }
+
+        function finishScanTest() {
+            scanTestActive = false;
+            document.getElementById('startScan').disabled = false;
+            document.getElementById('stopScan').classList.add('hidden');
+            document.getElementById('scanProgress').style.width = '100%';
+            document.getElementById('scanProgress').textContent = currentTest.numbers.length + '/' + currentTest.numbers.length + ' Complete';
+            document.getElementById('scanGrid').innerHTML = '<div style="text-align: center; padding: 30px; color: #28a745; font-size: 1.2em;">✓ Test Complete! Switching to Results...</div>';
+
+            const avgTime = currentTest.times.reduce((a, b) => a + b, 0) / currentTest.times.length;
+
+            if (!testResults[currentFormat]) {
+                testResults[currentFormat] = {};
+            }
+            testResults[currentFormat].scan = avgTime.toFixed(2);
+
+            saveResults();
+
+            document.getElementById('scanTimer').textContent = `Average: ${avgTime.toFixed(2)}s`;
+
+            // Navigate to Results tab
+            setTimeout(() => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                document.querySelector('.tab[data-tab="results"]').classList.add('active');
+                document.getElementById('results').classList.add('active');
+            }, 1500);
+        }
+
+        // Results Display
+        function updateResultsTable() {
+            const tbody = document.getElementById('resultsBody');
+            tbody.innerHTML = '';
+
+            if (Object.keys(testResults).length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #999;">No test results yet. Complete tests to see data.</td></tr>';
+                return;
+            }
+
+            let bestFormat = null;
+            let bestScore = -1;
+
+            Object.entries(testResults).forEach(([format, data]) => {
+                // Skip formats that no longer exist in current configuration
+                if (!formats[format]) {
+                    console.warn(`Skipping unknown format: ${format}`);
+                    return;
+                }
+
+                const row = document.createElement('tr');
+
+                // Calculate overall score (lower is better for speed/error, higher for memory)
+                let score = 100;
+                if (data.speed) score -= parseFloat(data.speed) * 5;
+                if (data.errorRate) score -= parseFloat(data.errorRate) * 2;
+                if (data.memory) score += parseFloat(data.memory) * 0.3;
+                if (data.scan) score -= parseFloat(data.scan) * 3;
+
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestFormat = formats[format].name;
+                }
+
+                row.innerHTML = `
+                    <td><strong>${formats[format].name}</strong></td>
+                    <td>${data.speed || '-'}</td>
+                    <td>${data.errorRate || '-'}</td>
+                    <td>${data.memory ? data.memory + '%' : '-'}</td>
+                    <td>${data.scan || '-'}</td>
+                    <td><strong>${score.toFixed(0)}</strong></td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            // Show recommendation
+            if (bestFormat) {
+                document.getElementById('recommendationBox').classList.remove('hidden');
+                document.getElementById('recommendationText').innerHTML = `
+                    Based on your test results, <strong>${bestFormat}</strong> performed best overall.
+                    Consider factors like: speed (faster is better), error rate (lower is better),
+                    memory (higher is better), and visual scanning speed (faster is better).
+                `;
+            }
+        }
+
+        // Export to CSV
+        document.getElementById('exportCSV').addEventListener('click', () => {
+            let csv = 'Format,Avg Speed (s),Error Rate (%),Memory Score (%),Scan Speed (s),Overall Score\n';
+
+            Object.entries(testResults).forEach(([format, data]) => {
+                // Skip formats that no longer exist
+                if (!formats[format]) return;
+
+                let score = 100;
+                if (data.speed) score -= parseFloat(data.speed) * 5;
+                if (data.errorRate) score -= parseFloat(data.errorRate) * 2;
+                if (data.memory) score += parseFloat(data.memory) * 0.3;
+                if (data.scan) score -= parseFloat(data.scan) * 3;
+
+                csv += `${formats[format].name},${data.speed || ''},${data.errorRate || ''},${data.memory || ''},${data.scan || ''},${score.toFixed(0)}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'project-number-test-results.csv';
+            a.click();
+        });
+
+        // Clear Results
+        document.getElementById('clearResults').addEventListener('click', () => {
+            if (confirm('Are you sure you want to clear all test results?')) {
+                testResults = {};
+                localStorage.removeItem('projectNumberResults');
+                updateResultsTable();
+            }
+        });
+
+        // Load saved results on page load
+        loadResults();
+
+        // Select 6-Digit format by default
+        const defaultCard = document.querySelector('.format-card[data-format="numeric6"]');
+        if (defaultCard) {
+            defaultCard.click();
+        }
+    </script>
+</body>
+</html>
